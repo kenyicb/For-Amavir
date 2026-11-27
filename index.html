@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un pequeño secreto</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #08090d;
+    color: #e8e2d9;
+    font-family: 'Montserrat', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+/* Fondo */
+
+.background {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 50% 50%, #28202b 0%, #111119 35%, #08090d 75%);
+    z-index: -2;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: #d8c4a0;
+    border-radius: 50%;
+    opacity: 0.5;
+    animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.15; }
+    to { opacity: 0.8; }
+}
+
+/* Panel */
+
+.container {
+    width: 90%;
+    max-width: 420px;
+    text-align: center;
+    padding: 45px 30px;
+    border: 1px solid rgba(197, 165, 120, 0.18);
+    background: rgba(16, 16, 23, 0.72);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 0 60px #00000040;
+    border-radius: 4px;
+    animation: appear 1.2s ease;
+}
+
+.symbol {
+    color: #bda477;
+    font-size: 26px;
+    margin-bottom: 25px;
+}
+
+.subtitle {
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: #a89578;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 38px;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.description {
+    font-size: 12px;
+    color: #938e96;
+    line-height: 1.9;
+    margin-bottom: 35px;
+}
+
+/* Contraseña */
+
+.password {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #806e58;
+    outline: none;
+    padding: 15px;
+    color: #d9c29b;
+    text-align: center;
+    font-size: 24px;
+    letter-spacing: 12px;
+    font-family: 'Montserrat', sans-serif;
+    margin-bottom: 28px;
+}
+
+.password::placeholder {
+    color: #56515b;
+    letter-spacing: 8px;
+    font-size: 14px;
+}
+
+.password:focus {
+    border-bottom-color: #c4a779;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background: transparent;
+    border: 1px solid #8e7959;
+    color: #cbb28a;
+    font-size: 10px;
+    letter-spacing: 4px;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+button:hover {
+    background: #8e7959;
+    color: #09090d;
+}
+
+.error {
+    height: 18px;
+    margin-top: 18px;
+    color: #b97b7b;
+    font-size: 11px;
+}
+
+/* Carta */
+
+.letter-screen {
+    display: none;
+    width: 100%;
+    max-width: 800px;
+    padding: 30px;
+    animation: appear 1.5s ease;
+}
+
+.letter {
+    padding: 60px;
+    background: #111119;
+    border: 1px solid #8e79594d;
+    box-shadow: 0 0 60px #00000050;
+    text-align: center;
+}
+
+.letter h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 42px;
+    color: #c7a97e;
+    margin-bottom: 30px;
+}
+
+.letter p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    line-height: 1.9;
+    color: #d6cfc7;
+    margin-bottom: 22px;
+}
+
+.signature {
+    margin-top: 40px;
+    color: #c7a97e !important;
+    font-style: italic;
+    font-size: 25px !important;
+}
+
+.divider {
+    color: #8e7959;
+    margin: 30px 0;
+    letter-spacing: 8px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Móvil */
+
+@media (max-width: 600px) {
+    .container {
+        padding: 38px 22px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    .letter {
+        padding: 35px 22px;
+    }
+
+    .letter h2 {
+        font-size: 34px;
+    }
+
+    .letter p {
+        font-size: 19px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="stars" id="stars"></div>
+
+<!-- PANEL DE CONTRASEÑA -->
+
+<main class="container" id="accessPanel">
+
+    <div class="symbol">✦</div>
+
+    <p class="subtitle">Un espacio para ti</p>
+
+    <h1>Un pequeño secreto</h1>
+
+    <p class="description">
+        Hay algo que he escrito para ti.<br>
+        Pero antes, necesito que descubras la llave.<br>
+        pista: Fecha importante que tienes en IG.
+    </p>
+
+    <input
+        type="password"
+        id="password"
+        class="password"
+        placeholder="....."
+        maxlength="8"
+        inputmode="numeric"
+        autocomplete="off"
+    >
+
+    <button onclick="unlock()">DESCUBRIR</button>
+
+    <div class="error" id="error"></div>
+
+</main>
+
+<!-- CARTA OCULTA -->
+
+<section class="letter-screen" id="letterScreen">
+
+    <div class="letter">
+
+        <div class="symbol">✦</div>
+
+        <p class="subtitle">Para alguien muy especial</p>
+
+        <h2>Unas palabras para ti</h2>
+
+        <div class="divider">✧ ───── ✧</div>
+
+        <p>
+            No sé exactamente cómo comenzar esta carta,
+            porque hay sentimientos que parecen demasiado
+            grandes para caber en unas simples palabras.
+        </p>
+
+        <p>
+            A veces, entre tantos días comunes, aparecen
+            personas que hacen que las pequeñas cosas
+            tengan un significado diferente.
+        </p>
+
+        <p>
+            Quiero que recuerdes que mereces momentos
+            bonitos, tranquilidad, cariño y razones
+            para sonreír incluso en los días difíciles.
+        </p>
+
+        <p>
+            Y si pudiera guardar algunos instantes de la vida,
+            elegiría aquellos en los que hemos compartido
+            risas, conversaciones y pequeños recuerdos
+            que hacen especial nuestra historia.
+        </p>
+
+        <p>
+            Gracias por ser parte de mi vida y por darle
+            un significado tan bonito a muchos de mis días.
+        </p>
+
+        <div class="divider">✧ ───── ✧</div>
+
+        <p class="signature">
+            Con cariño, de mi para tu.
+        </p>
+
+    </div>
+
+</section>
+
+<script>
+
+// Crear estrellas aleatorias
+
+const starsContainer = document.getElementById("stars");
+
+for (let i = 0; i < 100; i++) {
+
+    const star = document.createElement("div");
+
+    star.className = "star";
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 3 + "s";
+
+    starsContainer.appendChild(star);
+}
+
+// Acceso a la carta
+
+function unlock() {
+
+    const password = document.getElementById("password").value;
+    const error = document.getElementById("error");
+
+    if (password === "01102026") {
+
+        document.getElementById("accessPanel").style.display = "none";
+
+        document.getElementById("letterScreen").style.display = "block";
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    } else {
+
+        error.textContent = "La llave no es correcta. Inténtalo de nuevo.";
+
+        document.getElementById("password").value = "";
+
+    }
+}
+
+// Permitir Enter
+
+document.getElementById("password").addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+        unlock();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
